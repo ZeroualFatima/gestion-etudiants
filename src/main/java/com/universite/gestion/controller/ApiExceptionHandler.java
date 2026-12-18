@@ -12,13 +12,13 @@ import java.util.Map;
 public class ApiExceptionHandler {
 
     @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity> gererConflit(IllegalStateException ex) {
+    public ResponseEntity gererConflit(IllegalStateException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(Map.of("message", ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity> gererValidation(MethodArgumentNotValidException ex) {
+    public ResponseEntity gererValidation(MethodArgumentNotValidException ex) {
         String message = ex.getBindingResult().getFieldErrors().stream()
                 .map(err -> err.getDefaultMessage())
                 .findFirst()
